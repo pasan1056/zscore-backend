@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import { env } from './config/env';
-import routes from './routes';
+import routes from './services';
 import { errorHandler } from './middleware/errorHandler';
 
 const app = express();

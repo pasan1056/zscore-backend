@@ -34,11 +34,12 @@ export const adminService = {
         subject_id: input.subject_id,
         grade: input.grade,
         difficulty: input.difficulty,
-        image_url: '', // Will update after upload
+        image_url: '',
         option_a: input.option_a,
         option_b: input.option_b,
         option_c: input.option_c,
         option_d: input.option_d,
+        option_e: input.option_e,
         correct_option: input.correct_option,
         xp_reward: xpReward,
         created_by: adminId,
@@ -76,6 +77,7 @@ export const adminService = {
       option_b: updated.option_b,
       option_c: updated.option_c,
       option_d: updated.option_d,
+      option_e: updated.option_e,
       correct_option: updated.correct_option,
       xp_reward: updated.xp_reward,
       is_active: updated.is_active,
@@ -108,13 +110,13 @@ export const adminService = {
     if (input.grade) updateData.grade = input.grade;
     if (input.difficulty) {
       updateData.difficulty = input.difficulty;
-      // Recalculate XP reward if difficulty changed
       updateData.xp_reward = getXpReward(input.difficulty);
     }
     if (input.option_a) updateData.option_a = input.option_a;
     if (input.option_b) updateData.option_b = input.option_b;
     if (input.option_c) updateData.option_c = input.option_c;
     if (input.option_d) updateData.option_d = input.option_d;
+    if (input.option_e) updateData.option_e = input.option_e;
     if (input.correct_option) updateData.correct_option = input.correct_option;
     if (input.is_active !== undefined) updateData.is_active = input.is_active;
 
@@ -148,6 +150,7 @@ export const adminService = {
       option_b: updated.option_b,
       option_c: updated.option_c,
       option_d: updated.option_d,
+      option_e: updated.option_e,
       correct_option: updated.correct_option,
       xp_reward: updated.xp_reward,
       is_active: updated.is_active,
@@ -158,7 +161,6 @@ export const adminService = {
   deleteQuestion: async (questionId: string) => {
     const supabase = getSupabase();
 
-    // Soft delete - set is_active to false
     const { data: updated, error } = await supabase
       .from('questions')
       .update({ is_active: false })
@@ -180,7 +182,6 @@ export const adminService = {
   getQuestionAnalytics: async (questionId: string) => {
     const supabase = getSupabase();
 
-    // Check question exists
     const { data: question, error: qError } = await supabase
       .from('questions')
       .select('id, correct_option')
@@ -191,7 +192,6 @@ export const adminService = {
       throw new NotFoundError('Question');
     }
 
-    // Get attempt statistics
     const { data: attempts, error: aError } = await supabase
       .from('attempts')
       .select('is_correct, selected_option')
@@ -207,12 +207,12 @@ export const adminService = {
       ? (correctAttempts / totalAttempts) * 100 
       : 0;
 
-    // Distribution by option
     const optionDistribution = {
       A: attempts?.filter(a => a.selected_option === 'A').length || 0,
       B: attempts?.filter(a => a.selected_option === 'B').length || 0,
       C: attempts?.filter(a => a.selected_option === 'C').length || 0,
       D: attempts?.filter(a => a.selected_option === 'D').length || 0,
+      E: attempts?.filter(a => a.selected_option === 'E').length || 0,
     };
 
     return {
@@ -240,6 +240,7 @@ export const adminService = {
         option_b,
         option_c,
         option_d,
+        option_e,
         correct_option,
         xp_reward,
         is_active,
@@ -273,6 +274,7 @@ export const adminService = {
       option_b: q.option_b,
       option_c: q.option_c,
       option_d: q.option_d,
+      option_e: q.option_e,
       correct_option: q.correct_option,
       xp_reward: q.xp_reward,
       is_active: q.is_active,

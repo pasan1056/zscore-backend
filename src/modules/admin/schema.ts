@@ -8,7 +8,8 @@ export const createQuestionSchema = z.object({
   option_b: z.string().min(1).max(500),
   option_c: z.string().min(1).max(500),
   option_d: z.string().min(1).max(500),
-  correct_option: z.enum(['A', 'B', 'C', 'D']),
+  option_e: z.string().min(1).max(500),  // NEW
+  correct_option: z.enum(['A', 'B', 'C', 'D', 'E']),  // Now includes E
 });
 
 export const updateQuestionSchema = z.object({
@@ -19,7 +20,8 @@ export const updateQuestionSchema = z.object({
   option_b: z.string().min(1).max(500).optional(),
   option_c: z.string().min(1).max(500).optional(),
   option_d: z.string().min(1).max(500).optional(),
-  correct_option: z.enum(['A', 'B', 'C', 'D']).optional(),
+  option_e: z.string().min(1).max(500).optional(),  // NEW
+  correct_option: z.enum(['A', 'B', 'C', 'D', 'E']).optional(),  // Now includes E
   is_active: z.boolean().optional(),
 });
 

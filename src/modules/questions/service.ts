@@ -18,6 +18,7 @@ export const questionService = {
         option_b,
         option_c,
         option_d,
+        option_e,
         xp_reward,
         subjects(name)
       `)
@@ -27,7 +28,6 @@ export const questionService = {
     if (filters.grade) {
       query = query.eq('grade', filters.grade);
     } else {
-      // Default to user's grade if not specified
       query = query.eq('grade', userGrade);
     }
 
@@ -65,6 +65,7 @@ export const questionService = {
       option_b: q.option_b,
       option_c: q.option_c,
       option_d: q.option_d,
+      option_e: q.option_e,  // NEW
       xp_reward: q.xp_reward,
     })) || [];
 
@@ -93,6 +94,7 @@ export const questionService = {
         option_b,
         option_c,
         option_d,
+        option_e,
         xp_reward,
         subjects(name)
       `)
@@ -115,6 +117,7 @@ export const questionService = {
       option_b: question.option_b,
       option_c: question.option_c,
       option_d: question.option_d,
+      option_e: question.option_e,  // NEW
       xp_reward: question.xp_reward,
     };
   },

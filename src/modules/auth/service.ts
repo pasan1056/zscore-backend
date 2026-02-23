@@ -29,8 +29,7 @@ export const authService = {
     // Hash password
     const passwordHash = await bcrypt.hash(input.password, SALT_ROUNDS);
 
-    // Create user - NOTE: We're using the service role key so RLS should be bypassed
-    // But if RLS is enabled on users table, we need to handle that
+    // Create user
     const { data: user, error: createError } = await supabase
       .from('users')
       .insert({
@@ -81,7 +80,7 @@ export const authService = {
   login: async (input: LoginInput) => {
     const supabase = getSupabase();
 
-    // Find user
+    // Find user - explicitly select role to ensure we get fresh data
     const { data: user, error } = await supabase
       .from('users')
       .select('id, email, password_hash, grade, role, xp, level, streak')
@@ -89,8 +88,17 @@ export const authService = {
       .single();
 
     if (error || !user) {
+      console.error('Login error - user not found or DB error:', error);
       throw new AuthenticationError('Invalid credentials');
     }
+
+    // Debug log to see what role is fetched
+    console.log('User fetched from DB:', {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+      grade: user.grade,
+    });
 
     // Verify password
     const isValid = await bcrypt.compare(input.password, user.password_hash);
@@ -98,11 +106,11 @@ export const authService = {
       throw new AuthenticationError('Invalid credentials');
     }
 
-    // Generate token
+    // Generate token with role from database
     const payload: JWTPayload = {
       userId: user.id,
       email: user.email,
-      role: user.role,
+      role: user.role, // This should be 'admin' if DB was updated correctly
       grade: user.grade,
     };
 

@@ -2,7 +2,8 @@ import { z } from 'zod';
 
 export const submitAttemptSchema = z.object({
   question_id: z.string().uuid(),
-  selected_option: z.enum(['A', 'B', 'C', 'D']),
+  // Now accepts A, B, C, D, or E
+  selected_option: z.enum(['A', 'B', 'C', 'D', 'E']),
 });
 
 export const attemptHistorySchema = z.object({

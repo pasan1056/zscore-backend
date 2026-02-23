@@ -28,7 +28,6 @@ export const calculateStreak = (
   const todayStr = today.toISOString().split('T')[0];
 
   if (!lastPracticeDate) {
-    // First time practicing
     return { newStreak: 1, streakIncreased: true };
   }
 
@@ -39,13 +38,10 @@ export const calculateStreak = (
   const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
 
   if (diffDays === 0) {
-    // Same day - don't increase streak
     return { newStreak: currentStreak, streakIncreased: false };
   } else if (diffDays === 1) {
-    // Consecutive day - increase streak
     return { newStreak: currentStreak + 1, streakIncreased: true };
   } else {
-    // Gap > 1 day - reset streak
     return { newStreak: 1, streakIncreased: true };
   }
 };
@@ -63,15 +59,15 @@ export const calculateRankScore = (
 export const processAttempt = async (
   userId: string,
   questionId: string,
-  selectedOption: 'A' | 'B' | 'C' | 'D',
+  selectedOption: 'A' | 'B' | 'C' | 'D' | 'E',  // Now includes E
   question: {
-    correct_option: 'A' | 'B' | 'C' | 'D';
+    correct_option: 'A' | 'B' | 'C' | 'D' | 'E';  // Now includes E
     difficulty: 'easy' | 'medium' | 'hard';
   }
 ) => {
   const supabase = getSupabase();
 
-  // Check correctness
+  // Check correctness (A-E)
   const isCorrect = selectedOption === question.correct_option;
   
   // Calculate XP
@@ -116,7 +112,7 @@ export const processAttempt = async (
     throw new Error('Failed to update user stats');
   }
 
-  // Record attempt
+  // Record attempt (A-E)
   const { error: attemptError } = await supabase
     .from('attempts')
     .insert({

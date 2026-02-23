@@ -7,7 +7,7 @@ export const attemptService = {
   submitAttempt: async (userId: string, input: SubmitAttemptInput) => {
     const supabase = getSupabase();
 
-    // Get question with correct answer
+    // Get question with correct answer (A-E)
     const { data: question, error: questionError } = await supabase
       .from('questions')
       .select('correct_option, difficulty, is_active')
@@ -71,6 +71,7 @@ export const attemptService = {
           option_b,
           option_c,
           option_d,
+          option_e,
           correct_option,
           difficulty,
           subjects(name)
@@ -99,6 +100,7 @@ export const attemptService = {
         option_b: (a.questions as any).option_b,
         option_c: (a.questions as any).option_c,
         option_d: (a.questions as any).option_d,
+        option_e: (a.questions as any).option_e,
         difficulty: (a.questions as any).difficulty,
         subject_name: (a.questions as any).subjects?.name,
       },
@@ -117,7 +119,6 @@ export const attemptService = {
   getUserStats: async (userId: string) => {
     const supabase = getSupabase();
 
-    // Get total attempts and correct count
     const { data: stats, error } = await supabase
       .from('attempts')
       .select('is_correct, xp_awarded')
